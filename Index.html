@@ -1,0 +1,1204 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#087f78">
+<title>Chinese Journey</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#f3f8f7;color:#183b3a;
+ font-family:Arial,sans-serif
+}
+header{
+ background:linear-gradient(135deg,#087f78,#13b5a4);
+ color:white;padding:24px 18px;border-radius:0 0 25px 25px;
+ text-align:center
+}
+header h1{margin:8px 0}
+header p{margin:5px;font-size:14px}
+main{max-width:520px;margin:auto;padding:20px 17px}
+button{font-family:inherit;cursor:pointer;border:0;
+ border-radius:12px;padding:12px;background:#087f78;
+ color:white;font-size:14px}
+.secondary{background:#e1f2ef;color:#087f78}
+.hidden{display:none!important}
+.levels,.menu{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:10px
+}
+.menu{grid-template-columns:1fr 1fr;margin-top:22px}
+.level,.menu-card{
+ background:white;border:1px solid #dcece8;
+ border-radius:15px;padding:17px 5px;text-align:center;
+ color:#087f78;font-weight:bold
+}
+.level span,.menu-card small{
+ display:block;font-size:12px;color:#80938f;margin-top:6px
+}
+.menu-card{padding:19px 8px}
+.menu-card .emoji{font-size:28px}
+.menu-card strong{display:block;margin-top:8px}
+.toolbar{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:8px;margin-bottom:15px
+}
+.counter{font-size:13px;color:#718582}
+.progress{
+ height:8px;background:#dcebe7;border-radius:20px;
+ margin:14px 0;overflow:hidden
+}
+.progress div{height:100%;background:#13b5a4;width:0%}
+.card-area{perspective:1000px;margin-top:20px}
+.card{
+ height:270px;position:relative;
+ transform-style:preserve-3d;
+ transition:transform .55s;
+ cursor:pointer;touch-action:pan-y
+}
+.card.flipped{transform:rotateY(180deg)}
+.face{
+ position:absolute;inset:0;backface-visibility:hidden;
+ -webkit-backface-visibility:hidden;
+ background:white;border:1px solid #dcece8;
+ border-radius:23px;display:flex;flex-direction:column;
+ align-items:center;justify-content:center;
+ box-shadow:0 5px 20px #174d4410;padding:20px;
+ text-align:center
+}
+.back{transform:rotateY(180deg)}
+.chinese{font-size:55px;color:#087f78;font-weight:bold}
+.pinyin{font-size:21px;color:#66817c;margin:10px}
+.meaning{font-size:30px;color:#183b3a;font-weight:bold}
+.hint{font-size:13px;color:#8a9b97;margin-top:20px}
+.actions{
+ display:grid;grid-template-columns:1fr 1fr;gap:10px;
+ margin-top:17px
+}
+.navigation{
+ display:flex;gap:10px;margin-top:13px
+}
+.navigation button{flex:1}
+.stats{
+ display:grid;grid-template-columns:1fr 1fr;gap:10px;
+ margin-top:20px
+}
+.stat{
+ background:white;border:1px solid #dcece8;
+ border-radius:14px;padding:15px;text-align:center
+}
+.stat strong{display:block;font-size:22px;color:#087f78}
+.stat span{font-size:12px;color:#80938f}
+footer{text-align:center;padding:20px;color:#8a9b97;font-size:12px}
+</style>
+</head>
+
+<body>
+
+<section id="home" style="background:#101923;min-height:100vh;color:white;padding-bottom:30px">
+<header style="background:linear-gradient(145deg,#101923,#142c35,#17483f);color:white;padding:35px 20px 30px;text-align:center;border-bottom:1px solid #34465a">
+
+  <div style="font-size:48px;color:#35c98b;font-weight:bold;margin-bottom:8px">
+    汉语之旅
+  </div>
+
+  <h1 style="font-size:30px;color:white;margin:8px 0;font-weight:bold">
+    Chinese Journey
+  </h1>
+
+  <p style="font-size:14px;color:#b8c7d5;margin-top:10px">
+    Your journey to mastering Chinese
+  </p>
+
+  <div style="display:inline-block;margin-top:15px;padding:8px 18px;background:#202b3b;border:1px solid #35c98b;border-radius:20px;color:#35c98b;font-size:12px">
+    LEARN · PRACTICE · MASTER
+  </div>
+
+</header>
+
+<main style="padding:20px;max-width:600px;margin:0 auto">
+<div style="background:linear-gradient(145deg,#202b3b,#142c35);border:1px solid #34465a;border-radius:20px;padding:22px;margin:20px 0;box-shadow:0 8px 20px rgba(0,0,0,.18)">
+
+  <div style="font-size:30px;margin-bottom:10px">
+    👋
+  </div>
+
+  <h2 style="color:#35c98b;font-size:23px;margin:0 0 10px">
+    Welcome to Chinese Journey!
+  </h2>
+
+  <p style="color:#b8c7d5;font-size:14px;line-height:1.7;margin:0">
+    Start your Chinese learning adventure. Build your vocabulary, practice sentences, and improve your Chinese step by step.
+  </p>
+
+  <div style="margin-top:16px;color:#35c98b;font-size:12px;font-weight:bold">
+    YOUR LEARNING JOURNEY STARTS HERE ✨
+  </div>
+
+</div>
+<h3 style="color:#35c98b;font-size:21px;margin:28px 0 16px">
+  📚 Explore HSK Levels
+</h3>
+<button onclick="openProgress()" style="width:100%;margin:15px 0;background:linear-gradient(135deg,#35c98b,#20a875);color:#101923;border:0;border-radius:15px;padding:16px;font-size:16px;font-weight:bold;box-shadow:0 6px 16px rgba(53,201,139,.15)">
+  📊 My Learning Progress
+</button>
+
+<div class="levels" style="display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:18px 0">
+
+  <button class="level" onclick="openWords(1)" style="background:linear-gradient(145deg,#202b3b,#142c35);color:#35c98b;border:1px solid #34465a;border-radius:16px;padding:20px 10px;font-size:19px;font-weight:bold">
+    HSK 1
+    <span style="display:block;color:#b8c7d5;font-size:12px;font-weight:normal;margin-top:8px">Beginner</span>
+  </button>
+
+  <button class="level" onclick="openWords(2)" style="background:linear-gradient(145deg,#202b3b,#142c35);color:#35c98b;border:1px solid #34465a;border-radius:16px;padding:20px 10px;font-size:19px;font-weight:bold">
+    HSK 2
+    <span style="display:block;color:#b8c7d5;font-size:12px;font-weight:normal;margin-top:8px">Beginner</span>
+  </button>
+
+  <button class="level" onclick="openWords(3)" style="background:linear-gradient(145deg,#202b3b,#142c35);color:#35c98b;border:1px solid #34465a;border-radius:16px;padding:20px 10px;font-size:19px;font-weight:bold">
+    HSK 3
+    <span style="display:block;color:#b8c7d5;font-size:12px;font-weight:normal;margin-top:8px">Intermediate</span>
+  </button>
+
+  <button class="level" onclick="openWords(4)" style="background:linear-gradient(145deg,#202b3b,#142c35);color:#35c98b;border:1px solid #34465a;border-radius:16px;padding:20px 10px;font-size:19px;font-weight:bold">
+    HSK 4
+    <span style="display:block;color:#b8c7d5;font-size:12px;font-weight:normal;margin-top:8px">Intermediate</span>
+  </button>
+
+  <button class="level" onclick="openWords(5)" style="background:linear-gradient(145deg,#202b3b,#142c35);color:#35c98b;border:1px solid #34465a;border-radius:16px;padding:20px 10px;font-size:19px;font-weight:bold">
+    HSK 5
+    <span style="display:block;color:#b8c7d5;font-size:12px;font-weight:normal;margin-top:8px">Advanced</span>
+  </button>
+
+  <button class="level" onclick="openWords(6)" style="background:linear-gradient(145deg,#202b3b,#142c35);color:#35c98b;border:1px solid #34465a;border-radius:16px;padding:20px 10px;font-size:19px;font-weight:bold">
+    HSK 6
+    <span style="display:block;color:#b8c7d5;font-size:12px;font-weight:normal;margin-top:8px">Advanced</span>
+  </button>
+
+  <button class="level" onclick="openWords(7)" style="background:linear-gradient(145deg,#202b3b,#142c35);color:#35c98b;border:1px solid #34465a;border-radius:16px;padding:20px 10px;font-size:19px;font-weight:bold">
+    HSK 7
+    <span style="display:block;color:#b8c7d5;font-size:12px;font-weight:normal;margin-top:8px">Advanced</span>
+  </button>
+
+  <button class="level" onclick="openWords(8)" style="background:linear-gradient(145deg,#202b3b,#142c35);color:#35c98b;border:1px solid #34465a;border-radius:16px;padding:20px 10px;font-size:19px;font-weight:bold">
+    HSK 8
+    <span style="display:block;color:#b8c7d5;font-size:12px;font-weight:normal;margin-top:8px">Advanced</span>
+  </button>
+
+  <button class="level" onclick="openWords(9)" style="background:linear-gradient(145deg,#202b3b,#142c35);color:#35c98b;border:1px solid #34465a;border-radius:16px;padding:20px 10px;font-size:19px;font-weight:bold">
+    HSK 9
+    <span style="display:block;color:#b8c7d5;font-size:12px;font-weight:normal;margin-top:8px">Advanced</span>
+  </button>
+
+</div>
+
+
+ <h3 style="color:#35c98b;font-size:21px;margin:30px 0 16px">✨ Learning Sections</h3>
+
+<div class="menu" style="display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:18px 0">
+
+  <div class="menu-card" onclick="openWords(1)" style="background:linear-gradient(145deg,#202b3b,#142c35);border:1px solid #34465a;border-radius:16px;padding:20px 12px;text-align:center;color:white">
+    <div style="font-size:32px;margin-bottom:10px">📚</div>
+    <strong style="color:#35c98b;font-size:16px">Vocabulary</strong>
+    <small style="display:block;color:#b8c7d5;margin-top:8px">Learn new words</small>
+  </div>
+
+
+<div class="menu-card" onclick="openSentences()" style="background:linear-gradient(145deg,#202b3b,#142c35);border:1px solid #34465a;border-radius:16px;padding:20px 12px;text-align:center;color:white">
+  <div style="font-size:32px;margin-bottom:10px">💬</div>
+  <strong style="color:#35c98b;font-size:16px">Sentences</strong>
+  <small style="display:block;color:#b8c7d5;margin-top:8px">Learn sentences</small>
+</div>
+
+
+  <div class="menu-card" onclick="openPronunciation()" style="background:linear-gradient(145deg,#202b3b,#142c35);border:1px solid #34465a;border-radius:16px;padding:20px 12px;text-align:center;color:white;cursor:pointer">
+  <div style="font-size:32px;margin-bottom:10px">🎤</div>
+  <strong style="color:#35c98b;font-size:16px">Pronunciation</strong>
+  <small style="display:block;color:#b8c7d5;margin-top:8px">Practice speaking</small>
+  </div>
+
+  <div class="menu-card" onclick="openProgress()" style="background:linear-gradient(145deg,#202b3b,#142c35);border:1px solid #34465a;border-radius:16px;padding:20px 12px;text-align:center;color:white">
+    <div style="font-size:32px;margin-bottom:10px">🏆</div>
+    <strong style="color:#35c98b;font-size:16px">My Progress</strong>
+    <small style="display:block;color:#b8c7d5;margin-top:8px">Track learning</small>
+  </div>
+
+</div>
+</>
+</section>
+  
+<section id="sentences" class="hidden" style="background:#101923;min-height:100vh;color:white;padding-bottom:30px">
+
+  <header style="background:#101923;color:white;padding:22px 18px;border-bottom:1px solid #34465a">
+
+    <button onclick="goHome()" style="background:#202b3b;color:#35c98b;border:1px solid #34465a;padding:10px 18px;border-radius:12px;font-weight:bold">
+      ← Home
+    </button>
+
+    <h1 style="color:#35c98b;font-size:28px;margin-top:18px">💬 Sentences</h1>
+
+    <p style="color:#b8c7d5;font-size:14px">Learn Chinese through example sentences</p>
+
+  </header>
+
+  <main style="padding:20px;max-width:600px;margin:0 auto">
+
+    <label for="sentenceLevel" style="color:#35c98b;font-weight:bold">Choose HSK Level</label>
+
+    <select id="sentenceLevel" onchange="changeSentenceLevel(this.value)" style="width:100%;margin:12px 0;padding:14px;background:#202b3b;color:white;border:1px solid #34465a;border-radius:12px;font-size:16px">
+      <option value="1">HSK 1</option>
+      <option value="2">HSK 2</option>
+      <option value="3">HSK 3</option>
+      <option value="4">HSK 4</option>
+      <option value="5">HSK 5</option>
+      <option value="6">HSK 6</option>
+      <option value="7">HSK 7</option>
+      <option value="8">HSK 8</option>
+      <option value="9">HSK 9</option>
+    </select>
+
+    <div id="sentenceCounter" style="color:#b8c7d5;text-align:center;margin:20px 0">
+      Sentence 1
+    </div>
+
+    <div style="background:linear-gradient(145deg,#202b3b,#142c35);border:1px solid #34465a;border-radius:22px;padding:25px 18px;text-align:center;min-height:260px">
+
+      <div style="color:#35c98b;font-size:13px;font-weight:bold;margin-bottom:22px">
+        CHINESE SENTENCE
+      </div>
+
+      
+      <div id="sentenceChinese" style="font-size:27px;color:white;font-weight:bold;line-height:1.8">
+        你好
+      </div>
+
+      <button onclick="speakSentence()" style="margin-top:18px;background:#35c98b;color:#101923;border:none;border-radius:12px;padding:12px 22px;font-size:16px;font-weight:bold">
+        🔊 Listen to Sentence
+      </button>
+
+
+      <div style="height:1px;background:#34465a;margin:22px 0"></div>
+
+      <div style="color:#35c98b;font-size:13px;font-weight:bold;margin-bottom:12px">
+        PINYIN
+      </div>
+
+      <div id="sentencePinyin" style="font-size:17px;color:#b8c7d5;line-height:1.8">
+        Nǐ hǎo
+      </div>
+
+      <div style="height:1px;background:#34465a;margin:22px 0"></div>
+
+      <div style="color:#35c98b;font-size:13px;font-weight:bold;margin-bottom:12px">
+        ENGLISH MEANING
+      </div>
+
+      <div id="sentenceEnglish" style="font-size:17px;color:white;line-height:1.8">
+        Hello
+      </div>
+
+    </div>
+
+    <div style="display:flex;gap:12px;margin-top:22px">
+
+      <button onclick="previousSentence()" style="flex:1;background:#202b3b;color:#b8c7d5;border:1px solid #34465a;border-radius:14px;padding:14px;font-weight:bold">
+        ← Previous
+      </button>
+
+      <button onclick="nextSentence()" style="flex:1;background:#35c98b;color:#101923;border:0;border-radius:14px;padding:14px;font-weight:bold">
+        Next →
+      </button>
+
+    </div>
+
+  </main>
+</section>
+
+<section id="pronunciationPage" class="hidden" style="background:#101923;min-height:100vh;color:white;padding-bottom:30px">
+
+  <header style="background:#101923;padding:22px 18px;border-bottom:1px solid #34465a">
+
+    <button onclick="goHome()" style="background:#202b3b;color:#35c98b;border:1px solid #34465a;padding:10px 18px;border-radius:12px;font-weight:bold">
+      ← Home
+    </button>
+
+    <h1 style="color:#35c98b;font-size:28px;margin-top:18px">🎤 Pronunciation Practice</h1>
+
+    <p style="color:#b8c7d5;font-size:14px">Practice your Chinese speaking</p>
+
+  </header>
+
+  <main style="padding:20px;max-width:600px;margin:auto">
+
+    <label for="pronunciationLevel" style="color:#35c98b;font-weight:bold">Choose HSK Level</label>
+
+    <select id="pronunciationLevel" onchange="changePronunciationLevel(this.value)" style="width:100%;margin:12px 0;padding:14px;background:#202b3b;color:white;border:1px solid #34465a;border-radius:12px;font-size:16px">
+      <option value="1">HSK 1</option>
+      <option value="2">HSK 2</option>
+      <option value="3">HSK 3</option>
+      <option value="4">HSK 4</option>
+      <option value="5">HSK 5</option>
+      <option value="6">HSK 6</option>
+      <option value="7">HSK 7</option>
+      <option value="8">HSK 8</option>
+      <option value="9">HSK 9</option>
+    </select>
+
+    <div style="background:linear-gradient(145deg,#202b3b,#142c35);border:1px solid #34465a;border-radius:22px;padding:25px 18px;text-align:center;margin-top:20px">
+
+      <div style="color:#35c98b;font-size:13px;font-weight:bold">SAY THIS SENTENCE</div>
+
+      <div id="pronunciationChinese" style="font-size:30px;font-weight:bold;margin:25px 0">
+        你好
+      </div>
+
+      <div id="pronunciationPinyin" style="color:#b8c7d5;font-size:18px">
+        Nǐ hǎo
+      </div>
+
+      <div id="pronunciationEnglish" style="color:white;font-size:16px;margin-top:15px">
+        Hello
+      </div>
+
+      <button onclick="speakPronunciationTarget()" style="width:100%;margin-top:25px;background:#202b3b;color:#35c98b;border:1px solid #35c98b;border-radius:12px;padding:14px;font-size:16px;font-weight:bold">
+        🔊 Listen
+      </button>
+
+      <button onclick="startPronunciation()" style="width:100%;margin-top:12px;background:#35c98b;color:#101923;border:0;border-radius:12px;padding:16px;font-size:17px;font-weight:bold">
+        🎤 Start Speaking
+      </button>
+
+      <div id="pronunciationStatus" style="color:#b8c7d5;margin-top:18px">
+        Press the microphone button and speak Chinese.
+      </div>
+
+      <div id="pronunciationResult" style="margin-top:18px;font-size:17px"></div>
+
+      <div id="pronunciationScore" style="font-size:38px;color:#35c98b;font-weight:bold;margin-top:15px">
+        --%
+      </div>
+
+      <div style="color:#b8c7d5;font-size:13px">Pronunciation Match Score</div>
+
+    </div>
+
+    <div style="display:flex;gap:12px;margin-top:22px">
+
+      <button onclick="previousPronunciation()" style="flex:1;background:#202b3b;color:#b8c7d5;border:1px solid #34465a;border-radius:14px;padding:14px;font-weight:bold">
+        ← Previous
+      </button>
+
+      <button onclick="nextPronunciation()" style="flex:1;background:#35c98b;color:#101923;border:0;border-radius:14px;padding:14px;font-weight:bold">
+        Next →
+      </button>
+
+    </div>
+
+  </main>
+
+</section>
+
+<section id="progressPage" class="hidden" style="background:#101923;min-height:100vh;color:white;padding-bottom:30px">
+<header>
+ <button onclick="goHome()" style="background:transparent">← Home</button>
+ <h1 style="color:#35c98b;font-size:28px;margin-bottom:8px">
+  🏆 My Progress
+</h1>
+
+<p style="color:#b8c7d5;font-size:14px">
+  Track your Chinese learning journey
+</p>
+</header>
+
+<main>
+
+
+<div style="margin:20px 0;padding:25px 20px;border-radius:22px;background:linear-gradient(145deg,#202b3b,#142c35);color:white;text-align:center;border:1px solid #34465a">
+
+  <div style="font-size:30px">🌏</div>
+
+  <h2 style="margin:10px 0;color:#ffffff">Your Learning Journey</h2>
+
+  <div id="overallPercent" style="font-size:48px;font-weight:bold;color:#35c98b;margin:15px 0">0%</div>
+
+  <div style="height:12px;background:#455166;border-radius:20px;overflow:hidden;margin:15px 0">
+    <div id="overallBar" style="height:100%;width:0%;background:#35c98b;border-radius:20px"></div>
+  </div>
+
+  <p id="overallWords" style="font-size:13px;color:#c5d0dc">0 words mastered</p>
+
+</div>
+
+
+
+<div class="stats" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0">
+
+  <div style="background:#202b3b;color:white;padding:20px;border-radius:18px;text-align:center;border:1px solid #34465a">
+    <div style="font-size:27px">🏆</div>
+    <strong id="masteredTotal" style="display:block;font-size:30px;color:#35c98b">0</strong>
+    <span style="font-size:13px;color:#c5d0dc">Words Mastered</span>
+  </div>
+
+  <div style="background:#202b3b;color:white;padding:20px;border-radius:18px;text-align:center;border:1px solid #34465a">
+    <div style="font-size:27px">📚</div>
+    <strong id="remainingTotal" style="display:block;font-size:30px;color:#55a8ff">0</strong>
+    <span style="font-size:13px;color:#c5d0dc">Words Remaining</span>
+  </div>
+
+</div>
+
+
+<h2 style="color:#35c98b;margin-top:25px;margin-bottom:15px;font-size:20px">
+  Progress by HSK Level
+</h2>
+ <div id="levelProgressList"></div>
+
+</main>
+</>
+<section id="words" class="hidden" style="background:#101923;min-height:100vh;color:white;padding-bottom:30px">
+
+<header style="background:#101923;color:white;padding:22px 18px;border-bottom:1px solid #34465a">
+
+  <button onclick="goHome()" style="background:#202b3b;color:#35c98b;border:1px solid #34465a;padding:10px 18px;border-radius:12px;font-weight:bold">
+    ← Home
+  </button>
+
+  <h1 style="color:#35c98b;font-size:28px;margin-top:18px">
+    📚 Vocabulary
+  </h1>
+
+  <p id="levelTitle" style="color:#b8c7d5;font-size:15px">
+    HSK 1
+  </p>
+
+</header>
+
+
+<main>
+<div class="toolbar" style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin:20px 0;padding:14px;background:#202b3b;border:1px solid #34465a;border-radius:16px">
+
+  <span class="counter" id="counter" style="color:#b8c7d5;font-size:14px">
+    Word 1 of 10
+  </span>
+
+  <button class="secondary" onclick="showFavorites()" style="background:#142c35;color:#35c98b;border:1px solid #35c98b;border-radius:12px;padding:10px 14px">
+    ⭐ Favorites
+  </button>
+
+</div>
+ </div>
+
+ <div style="height:9px;background:#34465a;border-radius:20px;overflow:hidden;margin:15px 0 25px">
+  <div id="bar" style="height:100%;width:0%;background:#35c98b;border-radius:20px;transition:width .3s"></div>
+ </div>
+
+<div class="card-area" style="padding:10px;margin:15px 0">
+<div class="card" id="card" onclick="flipCard()" style="background:linear-gradient(145deg,#202b3b,#142c35);border:1px solid #34465a;border-radius:24px;box-shadow:0 12px 30px rgba(0,0,0,.25);color:white;min-height:300px">
+  <div class="face front">
+    <div style="color:#80938f;font-size:13px">Chinese Word</div>
+<div class="chinese" id="frontWord" style="font-size:58px;font-weight:bold;color:#35c98b;margin:25px 0;letter-spacing:2px">
+  你好
+</div>
+  <div class="pinyin" id="frontPinyin" style="font-size:21px;color:#b8c7d5;margin:12px 0">
+  Nǐ hǎo
+  </div>
+    <div class="hint">Tap or swipe right to reveal meaning</div>
+   </div>
+
+   <div class="face back">
+    <div style="color:#80938f;font-size:13px">English Meaning</div>
+<div class="meaning" id="backMeaning" style="font-size:30px;font-weight:bold;color:#35c98b;margin:22px 0">
+  Hello
+</div>
+    <div class="pinyin" id="backPinyin" style="font-size:20px;color:#b8c7d5;margin:12px 0">
+  Nǐ hǎo
+    </div> 
+
+<div class="example-section" style="margin-top:22px;padding:18px;background:#101923;border:1px solid #34465a;border-radius:16px;text-align:left">
+<div class="example-title" style="font-size:13px;font-weight:bold;color:#35c98b;margin-bottom:14px">
+  Example Sentence
+</div>
+<div class="example-chinese" id="exampleChinese" style="font-size:21px;color:#ffffff;font-weight:bold;line-height:1.8;margin:10px 0"></div>
+<div class="example-pinyin" id="examplePinyin" style="font-size:14px;color:#35c98b;line-height:1.7;margin:8px 0"></div>  
+  <div class="example-english" id="exampleEnglish" style="font-size:14px;color:#b8c7d5;line-height:1.7;margin:8px 0"></div>
+</>
+
+<div class="hint">Tap to return</div>
+   </div>
+  </div>
+ </div>
+
+<div class="actions" style="display:flex;gap:12px;margin:20px 0">
+
+  <button onclick="speakWord()" style="flex:1;background:#35c98b;color:#101923;border:0;border-radius:14px;padding:14px;font-weight:bold;font-size:15px">
+    🔊 Listen
+  </button>
+
+  <button class="secondary" id="favoriteBtn" onclick="toggleFavorite(event)" style="flex:1;background:#202b3b;color:#35c98b;border:1px solid #34465a;border-radius:14px;padding:14px;font-weight:bold;font-size:15px">
+    ☆ Favorite
+  </button>
+
+</div>
+
+<button id="knowBtn" onclick="markKnown()" style="width:100%;margin-top:12px;background:linear-gradient(135deg,#35c98b,#20a875);color:#101923;border:0;border-radius:14px;padding:16px;font-size:16px;font-weight:bold;box-shadow:0 6px 16px rgba(53,201,139,.15)">
+  ✓ I Know This Word
+</button>
+
+<div class="navigation" style="display:flex;gap:12px;margin:18px 0">
+
+  <button class="secondary" onclick="previousWord()" style="flex:1;background:#202b3b;color:#b8c7d5;border:1px solid #34465a;border-radius:14px;padding:14px;font-weight:bold">
+    ← Previous
+  </button>
+
+  <button onclick="nextWord()" style="flex:1;background:#35c98b;color:#101923;border:0;border-radius:14px;padding:14px;font-weight:bold">
+    Next →
+  </button>
+
+</div>
+
+<div class="progress-section" style="margin:25px 0;padding:22px;border-radius:20px;background:linear-gradient(145deg,#202b3b,#142c35);color:white;border:1px solid #34465a;box-shadow:0 8px 22px rgba(0,0,0,.2)">
+  <h3 style="color:#35c98b;font-size:18px;margin-bottom:18px">
+  📊 Learning Progress
+  </h3>
+
+  <p id="levelProgressText">HSK 1: 0%</p>
+  <div style="height:10px;background:#455166;border-radius:10px;overflow:hidden">
+    <div id="levelProgressBar" style="height:100%;width:0%;background:#35c98b;border-radius:10px"></div>
+  </div>
+
+  <p id="totalProgressText" style="margin-top:18px">Overall Progress: 0%</p>
+  <div style="height:10px;background:#455166;border-radius:10px;overflow:hidden">
+    <div id="totalProgressBar" style="height:100%;width:0%;background:#55a8ff;border-radius:10px"></div>
+  </div>
+
+  <p id="progressDetails" style="font-size:13px;margin-top:12px">
+    0 words mastered
+  </p>
+</div>
+
+<div class="stats" style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:22px 0">
+
+  <div class="stat" style="background:#202b3b;border:1px solid #34465a;border-radius:18px;padding:20px;text-align:center;color:white">
+    <div style="font-size:26px">🏆</div>
+    <strong id="knownCount" style="display:block;font-size:28px;color:#35c98b;margin:8px 0">0</strong>
+    <span style="font-size:13px;color:#b8c7d5">Words Mastered</span>
+  </div>
+
+  <div class="stat" style="background:#202b3b;border:1px solid #34465a;border-radius:18px;padding:20px;text-align:center;color:white">
+    <div style="font-size:26px">⭐</div>
+    <strong id="favoriteCount" style="display:block;font-size:28px;color:#55a8ff;margin:8px 0">0</strong>
+    <span style="font-size:13px;color:#b8c7d5">Favorite Words</span>
+  </div>
+
+</div>
+</main>
+</section>
+
+<footer>Chinese Journey · 汉语之旅</footer>
+
+<script>
+
+let allWords = [];
+let words = [];
+[
+ {zh:"你好",py:"Nǐ hǎo",en:"Hello"},
+ {zh:"我",py:"Wǒ",en:"I / Me"},
+ {zh:"你",py:"Nǐ",en:"You"},
+ {zh:"他",py:"Tā",en:"He"},
+ {zh:"是",py:"Shì",en:"To be"},
+ {zh:"不",py:"Bù",en:"No / Not"},
+ {zh:"好",py:"Hǎo",en:"Good"},
+ {zh:"谢谢",py:"Xièxie",en:"Thank you"},
+ {zh:"再见",py:"Zàijiàn",en:"Goodbye"},
+ {zh:"学生",py:"Xuésheng",en:"Student"}
+];
+
+let index=0;
+let level=1;
+let favorites=JSON.parse(localStorage.getItem("cj_favorites")||"[]");
+let known=JSON.parse(localStorage.getItem("cj_known")||"[]");
+let favoriteMode=false;
+
+function save(){
+ localStorage.setItem("cj_favorites",JSON.stringify(favorites));
+ localStorage.setItem("cj_known",JSON.stringify(known));
+}
+
+
+function openWords(n) {
+  if (allWords.length === 0) {
+    alert("Please wait until vocabulary finishes loading.");
+    return;
+  }
+
+  level = n;
+  words = allWords.filter(w => w.level === n);
+
+  if (words.length === 0) {
+    alert("No words found for this HSK level.");
+    return;
+  }
+
+  index = 0;
+  favoriteMode = false;
+document.getElementById("home").classList.add("hidden");
+  document.getElementById("sentences").classList.add("hidden");
+document.getElementById("progressPage").classList.add("hidden");
+document.getElementById("words").classList.remove("hidden");
+   document.getElementById("levelTitle").textContent = "HSK " + level;
+
+  showWord();
+}
+
+
+function goHome(){
+
+ document.getElementById("words").classList.add("hidden");
+ document.getElementById("progressPage").classList.add("hidden");
+ document.getElementById("sentences").classList.add("hidden");
+
+ document.getElementById("home").classList.remove("hidden");
+}
+  let sentenceWords = [];
+let sentenceIndex = 0;
+let sentenceLevel = 1;
+
+function openSentences(){
+
+  if(allWords.length === 0){
+    alert("Please wait until vocabulary finishes loading.");
+    return;
+  }
+
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("words").classList.add("hidden");
+  document.getElementById("progressPage").classList.add("hidden");
+  document.getElementById("sentences").classList.remove("hidden");
+
+  changeSentenceLevel(1);
+}
+  
+function changeSentenceLevel(value){
+
+  sentenceLevel = Number(value);
+  sentenceIndex = 0;
+
+  sentenceWords = allWords.filter(w =>
+    w.level === sentenceLevel &&
+    w.exampleChinese &&
+    w.examplePinyin &&
+    w.exampleEnglish
+  );
+
+  showSentence();
+}
+
+function showSentence(){
+
+  if(sentenceWords.length === 0){
+
+    document.getElementById("sentenceChinese").textContent =
+      "No sentences available";
+
+    document.getElementById("sentencePinyin").textContent = "";
+
+    document.getElementById("sentenceEnglish").textContent =
+      "No example sentences found for this level.";
+
+    document.getElementById("sentenceCounter").textContent =
+      "0 sentences";
+
+    return;
+  }
+
+  let w = sentenceWords[sentenceIndex];
+
+  document.getElementById("sentenceChinese").textContent =
+    w.exampleChinese;
+
+  document.getElementById("sentencePinyin").textContent =
+    w.examplePinyin;
+
+  document.getElementById("sentenceEnglish").textContent =
+    w.exampleEnglish;
+
+  document.getElementById("sentenceCounter").textContent =
+    "Sentence " + (sentenceIndex + 1) +
+    " of " + sentenceWords.length;
+}
+
+function speakSentence(){
+  if(sentenceWords.length === 0) return;
+
+  const text = sentenceWords[sentenceIndex].exampleChinese;
+
+  window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  utterance.lang = "zh-CN";
+  utterance.rate = 0.85;
+  utterance.pitch = 1;
+
+  window.speechSynthesis.speak(utterance);
+}
+
+function nextSentence(){
+
+  if(sentenceIndex < sentenceWords.length - 1){
+    sentenceIndex++;
+    showSentence();
+  }else{
+    alert("You have reached the end of this level!");
+  }
+}
+
+function previousSentence(){
+
+  if(sentenceIndex > 0){
+    sentenceIndex--;
+    showSentence();
+  }
+}
+  let pronunciationWords = [];
+let pronunciationIndex = 0;
+
+function changePronunciationLevel(value){
+
+  const selectedLevel = Number(value);
+
+  pronunciationIndex = 0;
+
+  pronunciationWords = allWords.filter(w =>
+    w.level === selectedLevel &&
+    w.exampleChinese &&
+    w.examplePinyin &&
+    w.exampleEnglish
+  );
+
+  showPronunciation();
+}
+
+function showPronunciation(){
+
+  if(pronunciationWords.length === 0){
+    document.getElementById("pronunciationChinese").textContent = "No sentences available";
+    document.getElementById("pronunciationPinyin").textContent = "";
+    document.getElementById("pronunciationEnglish").textContent = "No sentences found for this level.";
+    document.getElementById("pronunciationScore").textContent = "--%";
+    return;
+  }
+
+  const w = pronunciationWords[pronunciationIndex];
+
+  document.getElementById("pronunciationChinese").textContent = w.exampleChinese;
+  document.getElementById("pronunciationPinyin").textContent = w.examplePinyin;
+  document.getElementById("pronunciationEnglish").textContent = w.exampleEnglish;
+
+  document.getElementById("pronunciationScore").textContent = "--%";
+  document.getElementById("pronunciationResult").textContent = "";
+  document.getElementById("pronunciationStatus").textContent = "Press the microphone button and speak Chinese.";
+}
+
+function nextPronunciation(){
+
+  if(pronunciationIndex < pronunciationWords.length - 1){
+    pronunciationIndex++;
+    showPronunciation();
+  }else{
+    alert("You have reached the end of this level!");
+  }
+}
+
+function previousPronunciation(){
+
+  if(pronunciationIndex > 0){
+    pronunciationIndex--;
+    showPronunciation();
+  }
+}
+
+function speakPronunciationTarget(){
+
+  if(pronunciationWords.length === 0) return;
+
+  window.speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(
+    pronunciationWords[pronunciationIndex].exampleChinese
+  );
+
+  utterance.lang = "zh-CN";
+  utterance.rate = 0.85;
+  utterance.pitch = 1;
+
+  window.speechSynthesis.speak(utterance);
+}
+  function startPronunciation(){
+
+  const SpeechRecognition =
+    window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if(!SpeechRecognition){
+    document.getElementById("pronunciationStatus").textContent =
+      "Speech recognition is not supported here. Please open the app in Google Chrome.";
+    return;
+  }
+
+  if(pronunciationWords.length === 0) return;
+
+  window.speechSynthesis.cancel();
+
+  const recognition = new SpeechRecognition();
+
+  recognition.lang = "zh-CN";
+  recognition.interimResults = false;
+  recognition.maxAlternatives = 1;
+
+  document.getElementById("pronunciationStatus").textContent =
+    "Listening... Speak Chinese now.";
+
+  document.getElementById("pronunciationResult").textContent = "";
+  document.getElementById("pronunciationScore").textContent = "--%";
+
+  recognition.onresult = function(event){
+
+    const spokenText = event.results[0][0].transcript;
+
+    const targetText =
+      pronunciationWords[pronunciationIndex].exampleChinese;
+
+    const normalize = text =>
+      text.replace(/[^\u4e00-\u9fff]/g, "");
+
+    const spoken = normalize(spokenText);
+    const target = normalize(targetText);
+
+    const matrix = Array.from(
+      {length: spoken.length + 1},
+      () => Array(target.length + 1).fill(0)
+    );
+
+    for(let i = 0; i <= spoken.length; i++) matrix[i][0] = i;
+    for(let j = 0; j <= target.length; j++) matrix[0][j] = j;
+
+    for(let i = 1; i <= spoken.length; i++){
+      for(let j = 1; j <= target.length; j++){
+
+        const cost = spoken[i - 1] === target[j - 1] ? 0 : 1;
+
+        matrix[i][j] = Math.min(
+          matrix[i - 1][j] + 1,
+          matrix[i][j - 1] + 1,
+          matrix[i - 1][j - 1] + cost
+        );
+      }
+    }
+
+    const distance = matrix[spoken.length][target.length];
+
+    const score = target.length === 0 ? 0 :
+      Math.max(0, Math.round(
+        (1 - distance / target.length) * 100
+      ));
+
+    document.getElementById("pronunciationResult").textContent =
+      "You said: " + spokenText;
+
+    document.getElementById("pronunciationScore").textContent =
+      score + "%";
+
+    document.getElementById("pronunciationStatus").textContent =
+      "Recording completed!";
+  };
+
+  recognition.onerror = function(event){
+
+    document.getElementById("pronunciationStatus").textContent =
+      "Microphone error: " + event.error;
+  };
+
+  recognition.onend = function(){
+
+    if(document.getElementById("pronunciationStatus").textContent ===
+       "Listening... Speak Chinese now."){
+
+      document.getElementById("pronunciationStatus").textContent =
+        "No speech detected. Please try again.";
+    }
+  };
+
+  try{
+    recognition.start();
+  }catch(error){
+    document.getElementById("pronunciationStatus").textContent =
+      "Could not start microphone. Please try again.";
+  }
+  }
+function openPronunciation(){
+
+  if(allWords.length === 0){
+    alert("Please wait until vocabulary finishes loading.");
+    return;
+  }
+
+  document.getElementById("home").classList.add("hidden");
+  document.getElementById("words").classList.add("hidden");
+  document.getElementById("sentences").classList.add("hidden");
+  document.getElementById("progressPage").classList.add("hidden");
+
+  document.getElementById("pronunciationPage").classList.remove("hidden");
+
+  changePronunciationLevel(1);
+}
+function openProgress(){
+ document.getElementById("home").classList.add("hidden");
+ document.getElementById("words").classList.add("hidden");
+  document.getElementById("sentences").classList.add("hidden");
+ document.getElementById("progressPage").classList.remove("hidden");
+
+ updateProgressPage();
+}
+
+function updateProgressPage(){
+
+ let totalWords = allWords.length;
+ let totalKnown = allWords.filter(w => known.includes(w.zh)).length;
+ let remaining = totalWords - totalKnown;
+
+ let percent = totalWords
+   ? Math.round(totalKnown / totalWords * 100)
+   : 0;
+
+ document.getElementById("overallPercent").textContent =
+   percent + "%";
+document.getElementById("overallBar").style.width =
+   percent + "%";
+ document.getElementById("overallWords").textContent =
+   totalKnown + " / " + totalWords + " words mastered";
+
+ document.getElementById("masteredTotal").textContent =
+   totalKnown;
+
+ document.getElementById("remainingTotal").textContent =
+   remaining;
+
+ let html = "";
+
+ for(let n = 1; n <= 9; n++){
+
+   let levelWords = allWords.filter(w => w.level === n);
+   let levelKnown = levelWords.filter(w => known.includes(w.zh)).length;
+   let levelRemaining = levelWords.length - levelKnown;
+
+   let levelPercent = levelWords.length
+     ? Math.round(levelKnown / levelWords.length * 100)
+     : 0;
+   
+html += `
+ <div style="margin:16px 0;padding:18px;background:#202b3b;border:1px solid #34465a;border-radius:16px;color:white">
+
+   <div style="display:flex;justify-content:space-between;align-items:center">
+     <strong style="font-size:16px">HSK ${n}</strong>
+     <strong style="color:#35c98b">${levelPercent}%</strong>
+   </div>
+
+   <div style="height:9px;background:#455166;border-radius:20px;overflow:hidden;margin-top:14px">
+     <div style="height:100%;width:${levelPercent}%;background:#35c98b;border-radius:20px"></div>
+   </div>
+
+   <div style="display:flex;justify-content:space-between;margin-top:12px;font-size:12px;color:#c5d0dc">
+     <span>✓ ${levelKnown} mastered</span>
+     <span>${levelRemaining} remaining</span>
+   </div>
+
+   <div style="font-size:11px;color:#8998aa;margin-top:7px">
+     Total: ${levelWords.length} words
+   </div>
+
+ </div>
+`;
+ }
+
+ document.getElementById("levelProgressList").innerHTML = html;
+}
+
+async function loadVocabulary() {
+  try {
+    const response = await fetch("./hsk-vocab.json");
+
+    if (!response.ok) {
+      throw new Error("Could not load vocabulary file");
+    }
+
+    const data = await response.json();
+
+    allWords = data.words.map(item => ({
+      zh: item.hanzi,
+      py: item.pinyin,
+      en: item.meaning,
+      level: item.level,
+      exampleChinese: item.exampleChinese,
+      examplePinyin: item.examplePinyin,
+      exampleEnglish: item.exampleEnglish
+    }));
+
+    console.log("Loaded words:", allWords.length);
+
+  } catch (error) {
+    console.error(error);
+    alert("Could not load vocabulary. Check the JSON file location.");
+  }
+}
+
+function currentWord(){
+ return words[index];
+}
+
+function flipCard(){
+ document.getElementById("card").classList.toggle("flipped");
+}
+
+function showWord(){
+ let w=currentWord();
+ document.getElementById("frontWord").textContent=w.zh;
+ document.getElementById("frontPinyin").textContent=w.py;
+ document.getElementById("backMeaning").textContent=w.en;
+ document.getElementById("backPinyin").textContent=w.py;
+ document.getElementById("exampleChinese").textContent =
+ w.exampleChinese || "";
+
+document.getElementById("examplePinyin").textContent =
+ w.examplePinyin || "";
+
+document.getElementById("exampleEnglish").textContent =
+ w.exampleEnglish || "";document.getElementById("counter").textContent=
+ "Word "+(index+1)+" of "+words.length;
+ document.getElementById("bar").style.width=
+ ((index+1)/words.length*100)+"%";
+ document.getElementById("card").classList.remove("flipped");
+
+ document.getElementById("favoriteBtn").textContent=
+ favorites.includes(w.zh)?"★ Saved":"☆ Favorite";
+
+ document.getElementById("knowBtn").textContent=
+ known.includes(w.zh)?"✓ Mastered":"✓ I Know This Word";
+
+ updateStats();
+}
+
+function nextWord(){
+ if(index<words.length-1){
+  index++;
+  showWord();
+ }else{
+  alert("You have reached the end of this word list!");
+ }
+}
+
+function previousWord(){
+ if(index>0){
+  index--;
+  showWord();
+ }
+}
+
+function toggleFavorite(e){
+ e.stopPropagation();
+ let w=currentWord().zh;
+ if(favorites.includes(w)){
+  favorites=favorites.filter(x=>x!==w);
+ }else{
+  favorites.push(w);
+ }
+ save();
+ showWord();
+}
+
+function markKnown(){
+ let w=currentWord().zh;
+ if(!known.includes(w))known.push(w);
+ save();
+ showWord();
+}
+
+
+function updateStats(){
+ document.getElementById("knownCount").textContent=known.length;
+ document.getElementById("favoriteCount").textContent=favorites.length;
+
+ // Current level progress
+ let levelKnown = words.filter(w => known.includes(w.zh)).length;
+ let levelTotal = words.length;
+ let levelPercent = levelTotal
+   ? Math.round(levelKnown / levelTotal * 100)
+   : 0;
+
+ document.getElementById("levelProgressText").textContent =
+   "HSK " + level + ": " + levelPercent + "%";
+
+ document.getElementById("levelProgressBar").style.width =
+   levelPercent + "%";
+
+ // Overall progress
+ let totalKnown = allWords.filter(w => known.includes(w.zh)).length;
+ let totalWords = allWords.length;
+ let totalPercent = totalWords
+   ? Math.round(totalKnown / totalWords * 100)
+   : 0;
+
+ document.getElementById("totalProgressText").textContent =
+   "Overall Progress: " + totalPercent + "%";
+
+ document.getElementById("totalProgressBar").style.width =
+   totalPercent + "%";
+
+ document.getElementById("progressDetails").textContent =
+   levelKnown + " / " + levelTotal +
+   " words mastered in HSK " + level;
+}
+
+function showFavorites(){
+ if(favorites.length===0){
+  alert("You have no favorite words yet.");
+  return;
+ }
+ alert("Your favorite words:\n"+favorites.join("  •  "));
+}
+
+function speakWord(){
+ if(!("speechSynthesis" in window)){
+  alert("Speech is not supported by this browser.");
+  return;
+ }
+ speechSynthesis.cancel();
+ let speech=new SpeechSynthesisUtterance(currentWord().zh);
+ speech.lang="zh-CN";
+ speech.rate=.8;
+ speechSynthesis.speak(speech);
+}
+
+let startX=0;
+const card=document.getElementById("card");
+
+card.addEventListener("touchstart",e=>{
+ startX=e.changedTouches[0].screenX;
+},{passive:true});
+
+card.addEventListener("touchend",e=>{
+ let diff=e.changedTouches[0].screenX-startX;
+ if(Math.abs(diff)>60){
+  if(diff>0){
+   document.getElementById("card").classList.add("flipped");
+  }else{
+   document.getElementById("card").classList.remove("flipped");
+  }
+ }
+},{passive:true});
+
+updateStats();
+  loadVocabulary();
+</script>
+</body>
+</html>
